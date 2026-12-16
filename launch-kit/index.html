@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Team Bicolano Runner &mdash; Launch Kit</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #09090B;
+    --surface: #141418;
+    --surface-2: #1C1C22;
+    --border: #27272A;
+    --text: #FAFAFA;
+    --muted: #A1A1AA;
+    --red: #D1161B;
+    --red-hover: #B91C1C;
+    --orange: #E97222;
+    --gold: #F5B700;
+    --green: #16A34A;
+  }
+
+  body {
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: radial-gradient(circle at top right, rgba(209, 22, 27, 0.16), transparent 45%),
+                radial-gradient(circle at bottom left, rgba(233, 114, 34, 0.12), transparent 45%),
+                var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    min-height: 100vh;
+    padding: 20px 16px 48px;
+  }
+
+  .wrap {
+    max-width: 720px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .header {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 18px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .brand-kicker {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--orange);
+    margin-bottom: 4px;
+  }
+
+  .header h1 {
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+  }
+
+  .header p {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  .live-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 7px 12px;
+    border-radius: 999px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    color: var(--text);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .live-pill:hover {
+    border-color: var(--orange);
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 18px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .card h2 {
+    font-size: 16px;
+    font-weight: 800;
+  }
+
+  .sub {
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .video-shell {
+    width: 100%;
+    max-width: 340px;
+    margin: 0 auto;
+    aspect-ratio: 9 / 16;
+    border-radius: 20px;
+    overflow: hidden;
+    background: #000000;
+    border: 2px solid var(--border);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+  }
+
+  video {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+  }
+
+  .btn-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .btn {
+    width: 100%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border-radius: 13px;
+    padding: 13px 18px;
+    font-size: 14.5px;
+    font-weight: 800;
+    cursor: pointer;
+    border: 1px solid transparent;
+    text-decoration: none;
+    transition: transform 0.1s ease, background-color 0.15s ease;
+  }
+
+  .btn:active {
+    transform: scale(0.99);
+  }
+
+  .btn-primary {
+    background: var(--red);
+    color: #FFFFFF;
+  }
+
+  .btn-primary:hover {
+    background: var(--red-hover);
+  }
+
+  .btn-secondary {
+    background: var(--surface-2);
+    border-color: var(--border);
+    color: var(--text);
+  }
+
+  .btn-secondary:hover {
+    border-color: var(--muted);
+  }
+
+  .btn-copy {
+    background: var(--green);
+    color: #FFFFFF;
+  }
+
+  .btn:disabled {
+    opacity: 0.7;
+    cursor: wait;
+  }
+
+  .direct-links {
+    font-size: 12px;
+    color: var(--muted);
+    text-align: center;
+  }
+
+  .direct-links a {
+    color: var(--orange);
+    text-decoration: underline;
+    word-break: break-all;
+  }
+
+  .caption-box {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 13px 14px;
+    font-size: 13px;
+    line-height: 1.55;
+    color: #E4E4E7;
+    white-space: pre-wrap;
+  }
+
+  .tip-note {
+    background: rgba(245, 183, 0, 0.1);
+    border: 1px solid rgba(245, 183, 0, 0.35);
+    border-radius: 11px;
+    padding: 10px 12px;
+    font-size: 12.5px;
+    color: #FDE68A;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="header">
+    <div>
+      <span class="brand-kicker">WE RUN. WE SHOOT.</span>
+      <h1>Team Bicolano Runner &mdash; Launch Kit</h1>
+      <p>Preview &amp; download the launch teaser video, handbook PDF, and Facebook post caption.</p>
+    </div>
+    <a class="live-pill" href="https://bicolano-runner.vercel.app" target="_blank" rel="noopener">
+      Open Live Web App &rarr;
+    </a>
+  </header>
+
+  <section class="card">
+    <div>
+      <h2>1. Facebook Reels &amp; Page Launch Teaser (26s &middot; 9:16 Vertical)</h2>
+      <p class="sub">Optimized for Facebook Reels, Stories, and mobile feeds (H.264 MP4 + 128 BPM soundtrack).</p>
+    </div>
+
+    <div class="video-shell">
+      <video controls playsinline preload="metadata" src="./Team_Bicolano_Runner_Launch_Teaser.mp4"></video>
+    </div>
+
+    <div class="btn-stack">
+      <button
+        type="button"
+        id="dl-mp4"
+        class="btn btn-primary"
+        data-file="./Team_Bicolano_Runner_Launch_Teaser.mp4"
+        data-name="Team_Bicolano_Runner_Launch_Teaser.mp4"
+      >
+        Download Teaser Video (.MP4 &middot; 7.2 MB)
+      </button>
+
+      <button
+        type="button"
+        id="dl-pdf"
+        class="btn btn-secondary"
+        data-file="./Team_Bicolano_Runner_Admin_and_User_Guide.pdf"
+        data-name="Team_Bicolano_Runner_Admin_and_User_Guide.pdf"
+      >
+        Download Admin &amp; User Guide (.PDF &middot; 421 KB)
+      </button>
+    </div>
+
+    <p class="direct-links">
+      Direct links (tap &amp; hold or open in Chrome/Safari if using Messenger):<br />
+      <a href="./Team_Bicolano_Runner_Launch_Teaser.mp4" download="Team_Bicolano_Runner_Launch_Teaser.mp4">Team_Bicolano_Runner_Launch_Teaser.mp4</a>
+      &nbsp;&bull;&nbsp;
+      <a href="./Team_Bicolano_Runner_Admin_and_User_Guide.pdf" download="Team_Bicolano_Runner_Admin_and_User_Guide.pdf">Team_Bicolano_Runner_Admin_and_User_Guide.pdf</a>
+    </p>
+  </section>
+
+  <section class="card">
+    <div>
+      <h2>2. Ready-to-Post Taglish Facebook Reels Caption</h2>
+      <p class="sub">Copy this caption when uploading the teaser video to Mike&apos;s Bicolano Runner page.</p>
+    </div>
+
+    <div class="caption-box" id="caption-text">BIG NEWS, BICOL RUNNERS! &#128293;&#127939;&#8205;&#9794;&#65039;&#128248;
+
+Pagod ka na bang mag-scroll ng libo-libong photos sa Facebook albums para lang hanapin ang finish-line shot mo?
+
+Introducing the official Team Bicolano Runner App — NO LOGIN NEEDED, FREE TO USE!
+✅ Instant Bib # Search — type mo lang bib number mo, labas agad photos mo
+✅ Selfie Search — natakpan o nalukot ang bib? Upload a selfie (100% private sa phone mo!) at hahanapin ka ng app
+✅ Free Watermarked Downloads (at optional Clean Hi-Res w/o watermark pang-frame o Strava cover!)
+✅ Official Bicolano Runner Merch, Race Calendar Posters &amp; Local Running Clubs — lahat nasa iisang app na!
+
+🏆 BONUS: Vote for your favorite shot — ang pinakamaraming votes every week ang magiging featured Runner of the Week!
+
+👇 Link nasa first comment! (Tip: Open in Chrome/Safari tapos "Add to Home Screen" para parang app na sa phone mo.)
+
+WE RUN. WE SHOOT. 🔴🔥</div>
+
+    <div class="tip-note">
+      <strong>Facebook Reach Tip:</strong> Keep URLs out of the main video caption. Post the Reel first, then immediately paste <strong>https://bicolano-runner.vercel.app</strong> as your <strong>pinned first comment</strong>!
+    </div>
+
+    <button type="button" id="copy-caption" class="btn btn-copy">
+      Copy Launch Caption
+    </button>
+  </section>
+</div>
+
+<script>
+  async function forceDownload(btn) {
+    const fileUrl = btn.getAttribute("data-file");
+    const fileName = btn.getAttribute("data-name");
+    const originalText = btn.textContent;
+    btn.disabled = true;
+    btn.textContent = "Downloading " + fileName + "...";
+
+    try {
+      const res = await fetch(fileUrl);
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      const blob = await res.blob();
+      const objUrl = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = objUrl;
+      a.download = fileName;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(objUrl), 4000);
+    } catch {
+      const a = document.createElement("a");
+      a.href = fileUrl;
+      a.download = fileName;
+      a.target = "_blank";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    } finally {
+      btn.disabled = false;
+      btn.textContent = originalText;
+    }
+  }
+
+  document.getElementById("dl-mp4").addEventListener("click", function () {
+    void forceDownload(this);
+  });
+
+  document.getElementById("dl-pdf").addEventListener("click", function () {
+    void forceDownload(this);
+  });
+
+  document.getElementById("copy-caption").addEventListener("click", async function () {
+    const btn = this;
+    const text = document.getElementById("caption-text").innerText;
+    try {
+      await navigator.clipboard.writeText(text);
+      btn.textContent = "Copied Caption ✓";
+      setTimeout(() => {
+        btn.textContent = "Copy Launch Caption";
+      }, 2500);
+    } catch {
+      btn.textContent = "Select text above to copy";
+    }
+  });
+</script>
+</body>
+</html>
